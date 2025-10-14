@@ -1,0 +1,193 @@
+{% extends 'Shop/Head.html' %}
+{% block content %}
+<br><br><br><br><br><br>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint Section</title>
+    <style>
+        :root {
+            --primary-color: #FFA500;
+            --secondary-color: #FFF8E1;
+            --accent-color: #FF8C00;
+            --text-color: #333;
+            --light-text: #6c757d;
+            --border-radius: 12px;
+            --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        } */
+        
+        /* .complaint-header {
+            text-align: center;
+            margin-bottom: 40px;
+        } */
+        
+        /* .complaint-header h2 {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        } */
+        
+        /* .complaint-header h2::after {
+            content: '';
+            position: absolute;
+            width: 50%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            bottom: -10px;
+            left: 25%;
+            border-radius: 2px;
+        } */
+        
+        .complaint-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 30px;
+            overflow: hidden;
+            border-radius: var(--border-radius);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .complaint-table thead {
+            background: linear-gradient(135deg,#FFD700, #FFA500);
+            color: white;
+        }
+        
+        .complaint-table th {
+            padding: 18px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .complaint-table tbody tr {
+            transition: all 0.3s ease;
+            background-color: white;
+        }
+        
+        .complaint-table tbody tr:nth-child(even) {
+            background-color: var(--secondary-color);
+        }
+        
+        .complaint-table tbody tr:hover {
+            background-color: #FFECB3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 140, 0, 0.1);
+        }
+        
+        .complaint-table td {
+            padding: 16px;
+            text-align: center;
+            border-bottom: 1px solid #FFE0B2;
+            color: var(--text-color);
+            font-size: 0.95rem;
+        }
+        
+        .status-pending {
+            color: #FF5722;
+            font-weight: 500;
+            background-color: rgba(255, 87, 34, 0.1);
+            padding: 5px 10px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+        
+        .status-resolved {
+            color: #4CAF50;
+            font-weight: 500;
+            background-color: rgba(76, 175, 80, 0.1);
+            padding: 5px 10px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+        .empty-repair {
+            text-align: center;
+            padding: 50px;
+            font-size: 1.2rem;
+            color: #666;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                width: 95%;
+                padding: 20px;
+            }
+            
+            .complaint-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .complaint-header h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="complaint-header">
+
+
+            <h1 class="text-center mb-4" style="color: orange; font-weight: bold;">COMPLAINT RECORDS</h2>
+
+        </div>
+        
+        <form action="" method="post">
+            {% csrf_token %}
+            {% if subject %}
+            <table class="complaint-table">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Subject</th>
+                        <th>Description</th>
+                        <th>Reported</th>
+                        <th>Reply</th>
+                        <th>Reply Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for i in subject %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ i.complaint_subject }}</td>
+                        <td>{{ i.complaint_desc }}</td>
+                        <td>{{ i.complaint_date|date:"d M Y" }}</td>
+                        <td>{{ i.complaint_reply }}</td>
+                        <td>{{ i.reply_date }}</td>  
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="empty-repair">
+                <p>You haven't made any complaints yet.</p>
+            </div>
+            {% endif %}
+        </div>
+        </form>
+    </div>
+</body>
+</html>
+<br><br><br><br><br><br><br><br><br>
+{% endblock content %}

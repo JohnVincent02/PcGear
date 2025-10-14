@@ -1,0 +1,242 @@
+{% extends 'User/Head.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REPAIR REQUEST</title>
+    <style>
+        :root {
+            --primary: #FF8C00;
+            --secondary: #FFD700;
+            --accent: #FF6347;
+            --light: #FFF9F0;
+            --dark: #333;
+            --shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .repair-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .repair-title {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            font-size: 2.2rem;
+            color: var(--dark);
+        }
+        
+        .repair-title:after {
+            content: '';
+            display: block;
+            width: 150px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+        
+        .repair-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 30px 0;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+        
+        .repair-table thead th {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            font-weight: 600;
+            padding: 16px;
+            text-align: center;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .repair-table tbody td {
+            padding: 14px;
+            border-bottom: 1px solid #f0f0f0;
+            text-align: center;
+            vertical-align: middle;
+            color: var(--dark);
+            font-size: 0.95rem;
+        }
+        
+        .repair-table tbody tr:nth-child(even) {
+            background-color: #fafafa;
+        }
+        
+        .repair-table tbody tr:hover {
+            background-color: #fff5e6;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 500;
+            font-size: 0.85rem;
+            margin: 2px;
+        }
+        
+        .status-pending {
+            background-color: #FFF3CD;
+            color: #856404;
+        }
+        
+        .status-accepted {
+            background-color: #D4EDDA;
+            color: #155724;
+        }
+        
+        .status-rejected {
+            background-color: #F8D7DA;
+            color: #721C24;
+        }
+        
+        .status-completed {
+            background-color: #D1ECF1;
+            color: #0C5460;
+        }
+        
+        .status-paid {
+            background-color: #E2D4F0;
+            color: #4A235A;
+        }
+        
+        .action-btn {
+            display: inline-block;
+            padding: 8px 16px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white !important;
+            border-radius: 25px;
+            font-weight: 500;
+            text-decoration: none !important;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(255,140,0,0.3);
+            margin: 5px;
+        }
+        
+        .action-btn:hover {
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(255,140,0,0.4);
+        }
+        
+        .empty-repair {
+            text-align: center;
+            padding: 50px;
+            font-size: 1.2rem;
+            color: #666;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+        
+        .amount-highlight {
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        @media (max-width: 768px) {
+            .repair-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .repair-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="repair-container">
+
+        <h1 class="text-center mb-4" style="color: orange; font-weight: bold;">SERVICE BOOKING RECORDS</h2>
+        
+        {% if myrequest %}
+        <table class="repair-table">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Request Date</th>
+                    <th>Description</th>
+                    <th>To Date</th>
+                    <th>Amount</th>
+                    <th>Technician</th>
+                    <th>Contact</th>
+                    <th>Status</th>
+                    <th>Work Done</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in myrequest %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ i.req_date|date:"d M Y" }}</td>
+                    <td>{{ i.req_desc }}</td>
+                    <td>{{ i.to_date|date:"d M Y" }}</td>
+                    <td>
+                        {% if i.req_amount %}
+                            <span class="amount-highlight">₹{{ i.req_amount }}</span>
+                        {% else %}
+                            N/A
+                        {% endif %}
+                    </td>
+                    <td>{{ i.technician.technician_name }}</td>
+                    <td>{{ i.technician.technician_contact }}</td>
+                    <td>
+                        {% if i.req_status == 0 %}
+                            <span class="status-badge status-pending">PENDING</span>
+                        {% elif i.req_status == 1 %}
+                            <span class="status-badge status-accepted">ACCEPTED</span>
+                        {% elif i.req_status == 2 %}
+                            <span class="status-badge status-rejected">REJECTED</span>
+                        {% elif i.req_status == 3 %}
+                            <span class="status-badge status-completed">COMPLETED</span>
+                            {% if i.req_amount %}
+                                <div style="margin-top: 5px;">
+                                    <span>Amount: ₹{{ i.req_amount }}</span><br>
+                                    <a href="{% url 'User:payment' i.id %}" class="action-btn">Pay Now</a>
+                                </div>
+                            {% else %}
+                                <div style="margin-top: 5px; font-size: 0.8rem;">Amount not updated</div>
+                            {% endif %}
+                        {% elif i.req_status == 4 %}
+                            <span class="status-badge status-paid">PAID</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if i.workdone_date %}
+                            {{ i.workdone_date|date:"d M Y" }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="empty-repair">
+            <p>You haven't made any repair requests yet.</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
+<br><br><br><br><br><br>
+{% endblock content %}

@@ -1,0 +1,240 @@
+{% extends 'User/Head.html' %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MY BOOKING</title>
+    <style>
+        :root {
+            --primary: #FF8C00;
+            --secondary: #FFD700;
+            --accent: #FF6347;
+            --light: #FFF9F0;
+            --dark: #333;
+            --shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .booking-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .booking-title {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            font-size: 2.2rem;
+            color: var(--dark);
+        }
+        
+        .booking-title:after {
+            content: '';
+            display: block;
+            width: 150px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+        
+        .booking-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 30px 0;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+        
+        .booking-table thead th {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            font-weight: 600;
+            padding: 16px;
+            text-align: center;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .booking-table tbody td {
+            padding: 14px;
+            border-bottom: 1px solid #f0f0f0;
+            text-align: center;
+            vertical-align: middle;
+            color: var(--dark);
+            font-size: 0.95rem;
+        }
+        
+        .booking-table tbody tr:nth-child(even) {
+            background-color: #fafafa;
+        }
+        
+        .booking-table tbody tr:hover {
+            background-color: #fff5e6;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 500;
+            font-size: 0.85rem;
+            margin: 2px;
+        }
+        
+        .status-pending {
+            background-color: #FFF3CD;
+            color: #856404;
+        }
+        
+        .status-completed {
+            background-color: #D4EDDA;
+            color: #155724;
+        }
+        
+        .status-packed {
+            background-color: #CCE5FF;
+            color: #004085;
+        }
+        
+        .status-rejected {
+            background-color: #F8D7DA;
+            color: #721C24;
+        }
+        
+        .status-delivery {
+            background-color: #E2E3E5;
+            color: #383D41;
+        }
+        
+        .status-delivered {
+            background-color: #D1ECF1;
+            color: #0C5460;
+        }
+        
+        .status-feedback {
+            background-color: #E2D4F0;
+            color: #4A235A;
+        }
+        
+        .action-btn {
+            display: inline-block;
+            padding: 8px 16px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white !important;
+            border-radius: 25px;
+            font-weight: 500;
+            text-decoration: none !important;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(255,140,0,0.3);
+            margin: 5px;
+        }
+        
+        .action-btn:hover {
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(255,140,0,0.4);
+        }
+        
+        .empty-booking {
+            text-align: center;
+            padding: 50px;
+            font-size: 1.2rem;
+            color: #666;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+        
+        @media (max-width: 768px) {
+            .booking-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .booking-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="booking-container">
+        <form action="" method="post">
+            {% csrf_token %}
+            
+            <h1 class="text-center mb-4" style="color: orange; font-weight: bold;">MY BOOKING</h2>
+            
+            {% if mybooking %}
+            <table class="booking-table">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Booking Date</th>
+                        <th>Amount</th>
+                        <th>Delivery Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for i in mybooking %}
+                    <tr>
+                        <td>{{forloop.counter}}</td>
+                        <td>{{i.booking.booking_date|date:"d M Y"}}</td>
+                        <td>₹{{i.booking.booking_amount}}</td>
+                        <td>
+                            {% if i.booking.delivered_date %}
+                                {{i.booking.delivered_date|date:"d M Y"}}
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if i.booking.booking_status == 1 %}
+                                <span class="status-badge status-pending">Payment Pending</span>
+                            {% elif i.booking.booking_status == 2 %}
+                                <span class="status-badge status-completed">Payment Completed</span>
+                            {% elif i.booking.booking_status == 3 %}
+                                <span class="status-badge status-packed">Packed</span>
+                            {% elif i.booking.booking_status == 4 %}
+                                <span class="status-badge status-rejected">Rejected</span>
+                            {% elif i.booking.booking_status == 5 %}
+                                <span class="status-badge status-delivery">Out for Delivery</span>
+                            {% elif i.booking.booking_status == 6 %}
+                                <span class="status-badge status-delivered">Delivered</span>
+                            {% elif i.booking.booking_status == 7 %}
+                                <span class="status-badge status-feedback">Feedback Submitted</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{% url 'User:viewcartproducts' i.booking.id %}" class="action-btn">View Products</a>
+                            {% if i.booking.booking_status == 2 or i.booking.booking_status == 6 %}
+                                <a href="{% url 'User:bill' i.booking.id %}" class="action-btn">View Bill</a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="empty-booking">
+                <p>You don't have any bookings yet. Start shopping now!</p>
+            </div>
+            {% endif %}
+        </form>
+    </div>
+</body>
+</html>
+<br><br><br><br><br><br>
+{% endblock content %}

@@ -1,0 +1,40 @@
+
+<div class="product-grid" id="result">
+    {% if product %}
+        {% for i, j in product %}
+        <div class="product-card">
+            <div class="product-img-container">
+                <img src="{{ i.product_photo.url }}" class="product-img" alt="{{ i.product_name }}">
+            </div>
+            <div class="card-body">
+                <h5 class="product-title">{{ i.product_name }}</h5>
+                <span class="product-price">₹{{ i.product_price }}</span>
+                <span class="product-category">{{ i.sub_category.subcategory_name }}</span>
+                <span class="product-category">{{ i.shop.shop_name }}</span><br>
+                <a href="{% url 'User:viewproductdetails' i.id %}">More Details</a><br>
+                <a href="{% url 'User:viewfeedback' i.id %}">Review & Rating</a>
+                
+                <div class="star-rating">
+                    {% for k in ar %}
+                        {% if k <= j %}
+                            <i class="fas fa-star star-filled"></i>
+                        {% else %}
+                            <i class="far fa-star star-empty"></i>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+                
+                <a href="{% url 'User:addcart' i.id %}" class="btn btn-add-to-cart">
+                    <i class="fas fa-shopping-cart"></i> Add
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="no-results">
+            <i class="fas fa-box-open fa-2x mb-3"></i>
+            <h5 class="fs-5">No products found</h5>
+            <p class="fs-6">Adjust your search filters</p>
+        </div>
+    {% endif %}
+</div>

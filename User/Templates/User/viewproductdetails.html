@@ -1,0 +1,197 @@
+{% extends 'User/Head.html' %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details</title>
+    <style>
+        :root {
+            --primary: #FF8C00;
+            --secondary: #FFD700;
+            --light-bg: #FFF9F0;
+            --text-dark: #2C3E50;
+            --text-light: #7F8C8D;
+            --shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        
+        .product-view {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .product-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .product-header h2 {
+            font-size: 2.5rem;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+        
+        .product-header::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+        
+        .product-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .product-table thead th {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            font-weight: 600;
+            padding: 1.2rem;
+            text-align: center;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: relative;
+        }
+        
+        .product-table thead th:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 1px;
+            height: 60%;
+            background: rgba(255,255,255,0.3);
+        }
+        
+        .product-table tbody td {
+            padding: 1.2rem;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            text-align: center;
+            vertical-align: middle;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+        }
+        
+        .product-table tbody tr:not(:last-child) td {
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .product-table tbody tr:nth-child(even) {
+            background-color: #fafafa;
+        }
+        
+        .product-table tbody tr:hover td {
+            background-color: var(--light-bg);
+            transform: translateY(-1px);
+        }
+        
+        .product-name {
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .product-price {
+            font-weight: 700;
+            color: #27AE60;
+            font-size: 1.1rem;
+        }
+        
+        .product-category {
+            display: inline-block;
+            padding: 0.4rem 0.8rem;
+            background-color: #F2F4F6;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--text-dark);
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+        
+        .empty-state p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            .product-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .product-header h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="product-view">
+        <form action="" method="post">
+            {% csrf_token %}
+            
+            
+
+                <h1 class="text-center mb-4" style="color: orange; font-weight: bold;">ACCESSORIES DETAILS</h2>
+    
+            
+            {% if product %}
+            <table class="product-table">
+                <thead>
+                    <tr>
+                        <th>Product Name</th>
+                        <th>Description</th>
+                        <th>Price</th>
+                        <th>Subcategory</th>
+                        <th>Category</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for i in product %}
+                    <tr>
+                        <td class="product-name">{{i.product_name}}</td>
+                        <td>{{i.product_details|truncatechars:50}}</td>
+                        <td class="product-price">₹{{i.product_price}}</td>
+                        <td><span class="product-category">{{i.sub_category.subcategory_name}}</span></td>
+                        <td><span class="product-category">{{i.sub_category.category.category_name}}</span></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="empty-state">
+                <p>No products available at the moment.</p>
+            </div>
+            {% endif %}
+        </form>
+    </div>
+</body>
+</html>
+<br><br><br><br><br><br>
+{% endblock content %}

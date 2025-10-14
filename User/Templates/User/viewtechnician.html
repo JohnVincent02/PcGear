@@ -1,0 +1,171 @@
+{% extends 'User/Head.html' %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REQUEST TECHNICIANS</title>
+    <style>
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+        .filter-container {
+            max-width: 900px;
+            margin: 0 auto 30px;
+            padding: 30px;
+            background-color: #ffffff;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+        }
+        .filter-container form {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            align-items: center;
+        }
+        .filter-container label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            text-align: left;
+        }
+        .filter-container select {
+            padding: 10px 15px;
+            border: 2px solid #FFD700;
+            border-radius: 6px;
+            font-size: 15px;
+            background-color: #FFF9E6;
+            min-width: 220px;
+        }
+        .filter-container input[type="submit"] {
+            background: linear-gradient(135deg, #FFA500, #FF8C00);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .filter-container input[type="submit"]:hover {
+            background: linear-gradient(135deg, #FF8C00, #FFA500);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(255, 140, 0, 0.3);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        }
+        th {
+            background: linear-gradient(45deg, #ff9800, #ffd700);
+            color: white;
+            font-size: 18px;
+            padding: 15px;
+            text-align: center;
+        }
+        td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+            font-size: 16px;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+        img {
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #ddd;
+        }
+        .request-btn {
+            display: inline-block;
+            padding: 8px 15px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .request-btn:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+<h1 class="text-center mb-4" style="color: orange; font-weight: bold;"><center>BOOK TECHNICIANS</center></h1>
+
+<!-- Filter Section -->
+<div class="filter-container">
+    <form method="post">
+        {% csrf_token %}
+        <div>
+            <label for="sel_district">District</label>
+            <select name="sel_district" id="sel_district" required>
+                <option value="">Select District</option>
+                {% for d in dist %}
+                    <option value="{{ d.id }}" {% if d.id == selected_district_id %}selected{% endif %}>
+                        {{ d.district_name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div style="margin-top: 25px;">
+            <input type="submit" value="Filter" name="btn_submit">
+        </div>
+    </form>
+</div>
+
+<!-- Technician Table -->
+<div class="container">
+    <form method="post">
+        {% csrf_token %}
+        <table>
+            <tr>
+                <th>N0</th>
+                <th>NAME</th>
+                <th>EMAIL</th>
+                <th>CONTACT</th>
+                <th>PHOTO</th>
+                <th>PLACE</th>
+                <th>DISTRICT</th>
+                <th>ACTION</th>
+            </tr>
+            {% for i in viewtechnician %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ i.technician_name }}</td>
+                <td>{{ i.technician_email }}</td>
+                <td>{{ i.technician_contact }}</td>
+                <td><img src="{{ i.technician_photo.url }}" width="50px" height="50px"></td>
+                <td>{{ i.place.place_name }}</td>
+                <td>{{ i.place.district.district_name }}</td>
+                <td>
+                    <a href="{% url 'User:request' i.id %}" class="request-btn">Book</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </form>
+</div>
+
+</body>
+</html>
+
+{% endblock content %}
